@@ -143,7 +143,7 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    public void PatchUnit(int unitIndex, float percent, string note)
+    public void PatchUnit(int unitIndex, float percent)
     {
         unitMultipliers[unitIndex] *= 1f + percent / 100f;
 
@@ -153,7 +153,7 @@ public class GameManager : MonoBehaviour
             sign = "+";
         }
         patchNotes.Add("Patch " + (patchNotes.Count + 1) + " (after game " + gameLog.Count + "): "
-            + units[unitIndex].unitName + " " + sign + percent + "%  " + note);
+            + units[unitIndex].unitName + " " + sign + percent + "%");
     }
 
     public float PickRate(int compIndex)

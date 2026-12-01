@@ -13,7 +13,7 @@ public class UIManager : MonoBehaviour
     public GameObject patchPanel;
     public TextMeshProUGUI patchUnitText;
     public TextMeshProUGUI patchPercentText;
-    public TMP_InputField patchNoteInput;
+    public TextMeshProUGUI patchInfoText;
 
     public float gamesPerSecond = 0f;
 
@@ -67,7 +67,6 @@ public class UIManager : MonoBehaviour
     {
         speedBeforePatch = gamesPerSecond;
         SetSpeed(0f);
-        patchNoteInput.text = "";
         patchPanel.SetActive(true);
         ShowPatchChoice();
     }
@@ -110,7 +109,7 @@ public class UIManager : MonoBehaviour
 
     public void ApplyPatch()
     {
-        GameManager.instance.PatchUnit(patchUnit, patchPercent, patchNoteInput.text);
+        GameManager.instance.PatchUnit(patchUnit, patchPercent);
         ClosePatchPanel();
         ShowAll();
     }
@@ -179,7 +178,8 @@ public class UIManager : MonoBehaviour
             {
                 text += Tier(pickRate) + "  " + ColorName(manager.comps[best])
                     + "   picked " + (pickRate * 100f).ToString("0") + "%"
-                    + "   avg wins " + manager.AverageWins(best).ToString("0.00") + "\n";
+                    + "   avg wins " + manager.AverageWins(best).ToString("0.00")
+                    + "   key unit " + StrongestUnit(manager.comps[best]).unitName + "\n";
             }
         }
         tierListText.text = text;
@@ -225,6 +225,36 @@ public class UIManager : MonoBehaviour
             sign = "+";
         }
         patchPercentText.text = sign + patchPercent + "%";
+
+        string info = "USED BY\n";
+        bool used = false;
+        for (int c = 0; c < GameManager.instance.comps.Count; c++)
+        {
+            CompData comp = GameManager.instance.comps[c];
+            if (comp.units.Contains(unit))
+            {
+                info += ColorName(comp) + "   picked " + (GameManager.instance.PickRate(c) * 100f).ToString("0") + "%\n";
+                used = true;
+            }
+        }
+        if (!used)
+        {
+            info += "no comps";
+        }
+        patchInfoText.text = info;
+    }
+
+    UnitData StrongestUnit(CompData comp)
+    {
+        UnitData strongest = comp.units[0];
+        for (int i = 0; i < comp.units.Count; i++)
+        {
+            if (GameManager.instance.UnitPower(comp.units[i]) > GameManager.instance.UnitPower(strongest))
+            {
+                strongest = comp.units[i];
+            }
+        }
+        return strongest;
     }
 
     string Tier(float pickRate)
