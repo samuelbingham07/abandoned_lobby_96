@@ -13,11 +13,4 @@ MonoBehaviour:
   m_Name: Lantern
   m_EditorClassIdentifier: Assembly-CSharp::UnitData
   unitName: Lantern
-  cost: 2
-  hp: 700
-  damage: 60
-  attackSpeed: 0.7
-  traits:
-  - {fileID: 11400000, guid: 79783eb5f9702ae4ebd1c9a308d9dd32, type: 2}
-  - {fileID: 11400000, guid: 2788d0a591a5c8e41b4eb2cd34c8a1a2, type: 2}
-  color: {r: 0.54901963, g: 0.41960785, b: 0.69411767, a: 1}
+  power: 17

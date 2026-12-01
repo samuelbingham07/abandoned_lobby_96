@@ -13,11 +13,4 @@ MonoBehaviour:
   m_Name: Gale
   m_EditorClassIdentifier: Assembly-CSharp::UnitData
   unitName: Gale
-  cost: 2
-  hp: 700
-  damage: 60
-  attackSpeed: 0.7
-  traits:
-  - {fileID: 11400000, guid: 821dd57c702673946b41e88bc2459c5a, type: 2}
-  - {fileID: 11400000, guid: 78d6acd0babf6e64ead2a1139965ff80, type: 2}
-  color: {r: 0.30980393, g: 0.5254902, b: 0.6509804, a: 1}
+  power: 12

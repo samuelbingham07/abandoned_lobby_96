@@ -13,11 +13,4 @@ MonoBehaviour:
   m_Name: Pike
   m_EditorClassIdentifier: Assembly-CSharp::UnitData
   unitName: Pike
-  cost: 1
-  hp: 550
-  damage: 45
-  attackSpeed: 0.65
-  traits:
-  - {fileID: 11400000, guid: f1138ff26426f4e43b81f5c936bcab52, type: 2}
-  - {fileID: 11400000, guid: 78d6acd0babf6e64ead2a1139965ff80, type: 2}
-  color: {r: 0.5411765, g: 0.5882353, b: 0.6392157, a: 1}
+  power: 9

@@ -13,18 +13,12 @@ MonoBehaviour:
   m_Name: Tidal Wall
   m_EditorClassIdentifier: Assembly-CSharp::CompData
   compName: Tidal Wall
-  slots:
-  - unit: {fileID: 11400000, guid: 8c70b5b144fa71a43b9ba32f63707781, type: 2}
-    hex: {x: 0, y: 0}
-  - unit: {fileID: 11400000, guid: 03e91d995caa9c245957112eeb68e482, type: 2}
-    hex: {x: 1, y: 0}
-  - unit: {fileID: 11400000, guid: fdc711165544bd54282e90b1a2731065, type: 2}
-    hex: {x: 2, y: 0}
-  - unit: {fileID: 11400000, guid: e3983d8f307c8ad449b2e879324f2bba, type: 2}
-    hex: {x: 3, y: 0}
-  - unit: {fileID: 11400000, guid: f7a8c8f6ea6bdbb4993d947158ffd812, type: 2}
-    hex: {x: 0, y: 1}
-  - unit: {fileID: 11400000, guid: 69ce5410245452f4f94b4e4f1909eaf0, type: 2}
-    hex: {x: 1, y: 1}
-  - unit: {fileID: 11400000, guid: 289a6042ecb4e044cba6635b8df30681, type: 2}
-    hex: {x: 2, y: 1}
+  color: {r: 0.30980393, g: 0.5254902, b: 0.6509804, a: 1}
+  units:
+  - {fileID: 11400000, guid: 8c70b5b144fa71a43b9ba32f63707781, type: 2}
+  - {fileID: 11400000, guid: 03e91d995caa9c245957112eeb68e482, type: 2}
+  - {fileID: 11400000, guid: fdc711165544bd54282e90b1a2731065, type: 2}
+  - {fileID: 11400000, guid: e3983d8f307c8ad449b2e879324f2bba, type: 2}
+  - {fileID: 11400000, guid: f7a8c8f6ea6bdbb4993d947158ffd812, type: 2}
+  - {fileID: 11400000, guid: 69ce5410245452f4f94b4e4f1909eaf0, type: 2}
+  - {fileID: 11400000, guid: 289a6042ecb4e044cba6635b8df30681, type: 2}

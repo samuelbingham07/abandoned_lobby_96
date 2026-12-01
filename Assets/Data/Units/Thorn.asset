@@ -13,11 +13,4 @@ MonoBehaviour:
   m_Name: Thorn
   m_EditorClassIdentifier: Assembly-CSharp::UnitData
   unitName: Thorn
-  cost: 1
-  hp: 550
-  damage: 45
-  attackSpeed: 0.65
-  traits:
-  - {fileID: 11400000, guid: b2fdf13571437024297ead416fa3be7e, type: 2}
-  - {fileID: 11400000, guid: 2788d0a591a5c8e41b4eb2cd34c8a1a2, type: 2}
-  color: {r: 0.43529412, g: 0.6039216, b: 0.32156864, a: 1}
+  power: 13

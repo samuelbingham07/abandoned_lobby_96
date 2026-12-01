@@ -13,11 +13,4 @@ MonoBehaviour:
   m_Name: Oracle
   m_EditorClassIdentifier: Assembly-CSharp::UnitData
   unitName: Oracle
-  cost: 3
-  hp: 900
-  damage: 80
-  attackSpeed: 0.75
-  traits:
-  - {fileID: 11400000, guid: 79783eb5f9702ae4ebd1c9a308d9dd32, type: 2}
-  - {fileID: 11400000, guid: 0c0ff8a7b6532fb4eae33c3f8c23bfe0, type: 2}
-  color: {r: 0.54901963, g: 0.41960785, b: 0.69411767, a: 1}
+  power: 20

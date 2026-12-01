@@ -13,18 +13,12 @@ MonoBehaviour:
   m_Name: Bulwark Fort
   m_EditorClassIdentifier: Assembly-CSharp::CompData
   compName: Bulwark Fort
-  slots:
-  - unit: {fileID: 11400000, guid: 8c70b5b144fa71a43b9ba32f63707781, type: 2}
-    hex: {x: 0, y: 0}
-  - unit: {fileID: 11400000, guid: 03e91d995caa9c245957112eeb68e482, type: 2}
-    hex: {x: 1, y: 0}
-  - unit: {fileID: 11400000, guid: 2d7762ed4abf62b419c16871f0d5df26, type: 2}
-    hex: {x: 2, y: 0}
-  - unit: {fileID: 11400000, guid: fdc711165544bd54282e90b1a2731065, type: 2}
-    hex: {x: 3, y: 0}
-  - unit: {fileID: 11400000, guid: 8bae097a41c4536419095a568676dbb0, type: 2}
-    hex: {x: 0, y: 1}
-  - unit: {fileID: 11400000, guid: e3983d8f307c8ad449b2e879324f2bba, type: 2}
-    hex: {x: 1, y: 1}
-  - unit: {fileID: 11400000, guid: 73551f7e59ff0154bac6649a4f2861e2, type: 2}
-    hex: {x: 2, y: 1}
+  color: {r: 0.5411765, g: 0.5882353, b: 0.6392157, a: 1}
+  units:
+  - {fileID: 11400000, guid: 8c70b5b144fa71a43b9ba32f63707781, type: 2}
+  - {fileID: 11400000, guid: 03e91d995caa9c245957112eeb68e482, type: 2}
+  - {fileID: 11400000, guid: 2d7762ed4abf62b419c16871f0d5df26, type: 2}
+  - {fileID: 11400000, guid: fdc711165544bd54282e90b1a2731065, type: 2}
+  - {fileID: 11400000, guid: 8bae097a41c4536419095a568676dbb0, type: 2}
+  - {fileID: 11400000, guid: e3983d8f307c8ad449b2e879324f2bba, type: 2}
+  - {fileID: 11400000, guid: 73551f7e59ff0154bac6649a4f2861e2, type: 2}

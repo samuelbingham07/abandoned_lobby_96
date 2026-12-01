@@ -13,11 +13,4 @@ MonoBehaviour:
   m_Name: Pyre
   m_EditorClassIdentifier: Assembly-CSharp::UnitData
   unitName: Pyre
-  cost: 3
-  hp: 900
-  damage: 80
-  attackSpeed: 0.75
-  traits:
-  - {fileID: 11400000, guid: d852144cb97157a40b5a76b01155e10c, type: 2}
-  - {fileID: 11400000, guid: 79783eb5f9702ae4ebd1c9a308d9dd32, type: 2}
-  color: {r: 0.7607843, g: 0.4392157, b: 0.23921569, a: 1}
+  power: 21

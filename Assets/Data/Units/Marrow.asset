@@ -13,11 +13,4 @@ MonoBehaviour:
   m_Name: Marrow
   m_EditorClassIdentifier: Assembly-CSharp::UnitData
   unitName: Marrow
-  cost: 2
-  hp: 700
-  damage: 60
-  attackSpeed: 0.7
-  traits:
-  - {fileID: 11400000, guid: 0c0ff8a7b6532fb4eae33c3f8c23bfe0, type: 2}
-  - {fileID: 11400000, guid: b2fdf13571437024297ead416fa3be7e, type: 2}
-  color: {r: 0.41960785, g: 0.3529412, b: 0.5568628, a: 1}
+  power: 13

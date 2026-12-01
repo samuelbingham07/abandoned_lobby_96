@@ -13,11 +13,4 @@ MonoBehaviour:
   m_Name: Rill
   m_EditorClassIdentifier: Assembly-CSharp::UnitData
   unitName: Rill
-  cost: 1
-  hp: 550
-  damage: 45
-  attackSpeed: 0.65
-  traits:
-  - {fileID: 11400000, guid: 821dd57c702673946b41e88bc2459c5a, type: 2}
-  - {fileID: 11400000, guid: 79783eb5f9702ae4ebd1c9a308d9dd32, type: 2}
-  color: {r: 0.30980393, g: 0.5254902, b: 0.6509804, a: 1}
+  power: 14

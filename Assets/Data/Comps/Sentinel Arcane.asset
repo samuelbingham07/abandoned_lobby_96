@@ -13,18 +13,12 @@ MonoBehaviour:
   m_Name: Sentinel Arcane
   m_EditorClassIdentifier: Assembly-CSharp::CompData
   compName: Sentinel Arcane
-  slots:
-  - unit: {fileID: 11400000, guid: 8c70b5b144fa71a43b9ba32f63707781, type: 2}
-    hex: {x: 0, y: 0}
-  - unit: {fileID: 11400000, guid: fdc711165544bd54282e90b1a2731065, type: 2}
-    hex: {x: 1, y: 0}
-  - unit: {fileID: 11400000, guid: 500b4b65df6db3947ad98680ef0e6216, type: 2}
-    hex: {x: 2, y: 0}
-  - unit: {fileID: 11400000, guid: 73551f7e59ff0154bac6649a4f2861e2, type: 2}
-    hex: {x: 3, y: 0}
-  - unit: {fileID: 11400000, guid: c6b209aebfbce884396c390a66ebaa8a, type: 2}
-    hex: {x: 0, y: 1}
-  - unit: {fileID: 11400000, guid: f7a8c8f6ea6bdbb4993d947158ffd812, type: 2}
-    hex: {x: 1, y: 1}
-  - unit: {fileID: 11400000, guid: 5b0924b7d470b884d9edb180279bf4ed, type: 2}
-    hex: {x: 2, y: 1}
+  color: {r: 0.36862746, g: 0.6117647, b: 0.5803922, a: 1}
+  units:
+  - {fileID: 11400000, guid: 8c70b5b144fa71a43b9ba32f63707781, type: 2}
+  - {fileID: 11400000, guid: fdc711165544bd54282e90b1a2731065, type: 2}
+  - {fileID: 11400000, guid: 500b4b65df6db3947ad98680ef0e6216, type: 2}
+  - {fileID: 11400000, guid: 73551f7e59ff0154bac6649a4f2861e2, type: 2}
+  - {fileID: 11400000, guid: c6b209aebfbce884396c390a66ebaa8a, type: 2}
+  - {fileID: 11400000, guid: f7a8c8f6ea6bdbb4993d947158ffd812, type: 2}
+  - {fileID: 11400000, guid: 5b0924b7d470b884d9edb180279bf4ed, type: 2}

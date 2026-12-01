@@ -13,11 +13,4 @@ MonoBehaviour:
   m_Name: Kiln
   m_EditorClassIdentifier: Assembly-CSharp::UnitData
   unitName: Kiln
-  cost: 2
-  hp: 700
-  damage: 60
-  attackSpeed: 0.7
-  traits:
-  - {fileID: 11400000, guid: d852144cb97157a40b5a76b01155e10c, type: 2}
-  - {fileID: 11400000, guid: f1138ff26426f4e43b81f5c936bcab52, type: 2}
-  color: {r: 0.7607843, g: 0.4392157, b: 0.23921569, a: 1}
+  power: 10

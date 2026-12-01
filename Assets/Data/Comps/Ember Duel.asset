@@ -13,18 +13,12 @@ MonoBehaviour:
   m_Name: Ember Duel
   m_EditorClassIdentifier: Assembly-CSharp::CompData
   compName: Ember Duel
-  slots:
-  - unit: {fileID: 11400000, guid: 8bae097a41c4536419095a568676dbb0, type: 2}
-    hex: {x: 0, y: 0}
-  - unit: {fileID: 11400000, guid: 69ce5410245452f4f94b4e4f1909eaf0, type: 2}
-    hex: {x: 1, y: 0}
-  - unit: {fileID: 11400000, guid: e3983d8f307c8ad449b2e879324f2bba, type: 2}
-    hex: {x: 2, y: 0}
-  - unit: {fileID: 11400000, guid: f5271843a6bb07f47a440753c31811de, type: 2}
-    hex: {x: 3, y: 0}
-  - unit: {fileID: 11400000, guid: 123e8e02750af7e4e8b2cd19aeec4c3c, type: 2}
-    hex: {x: 0, y: 1}
-  - unit: {fileID: 11400000, guid: b461751afb2d3e742a61ef5fa678f5cb, type: 2}
-    hex: {x: 1, y: 1}
-  - unit: {fileID: 11400000, guid: 3f488ed0c03e3c44aaa9992ac546b6e8, type: 2}
-    hex: {x: 2, y: 1}
+  color: {r: 0.7607843, g: 0.4392157, b: 0.23921569, a: 1}
+  units:
+  - {fileID: 11400000, guid: 8bae097a41c4536419095a568676dbb0, type: 2}
+  - {fileID: 11400000, guid: 69ce5410245452f4f94b4e4f1909eaf0, type: 2}
+  - {fileID: 11400000, guid: e3983d8f307c8ad449b2e879324f2bba, type: 2}
+  - {fileID: 11400000, guid: f5271843a6bb07f47a440753c31811de, type: 2}
+  - {fileID: 11400000, guid: 123e8e02750af7e4e8b2cd19aeec4c3c, type: 2}
+  - {fileID: 11400000, guid: b461751afb2d3e742a61ef5fa678f5cb, type: 2}
+  - {fileID: 11400000, guid: 3f488ed0c03e3c44aaa9992ac546b6e8, type: 2}

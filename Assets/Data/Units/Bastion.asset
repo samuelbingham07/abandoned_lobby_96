@@ -13,11 +13,4 @@ MonoBehaviour:
   m_Name: Bastion
   m_EditorClassIdentifier: Assembly-CSharp::UnitData
   unitName: Bastion
-  cost: 3
-  hp: 900
-  damage: 80
-  attackSpeed: 0.75
-  traits:
-  - {fileID: 11400000, guid: 2788d0a591a5c8e41b4eb2cd34c8a1a2, type: 2}
-  - {fileID: 11400000, guid: 821dd57c702673946b41e88bc2459c5a, type: 2}
-  color: {r: 0.65882355, g: 0.63529414, b: 0.49411765, a: 1}
+  power: 15

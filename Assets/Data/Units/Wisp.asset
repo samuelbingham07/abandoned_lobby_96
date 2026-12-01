@@ -13,11 +13,4 @@ MonoBehaviour:
   m_Name: Wisp
   m_EditorClassIdentifier: Assembly-CSharp::UnitData
   unitName: Wisp
-  cost: 1
-  hp: 550
-  damage: 45
-  attackSpeed: 0.65
-  traits:
-  - {fileID: 11400000, guid: 0c0ff8a7b6532fb4eae33c3f8c23bfe0, type: 2}
-  - {fileID: 11400000, guid: 79783eb5f9702ae4ebd1c9a308d9dd32, type: 2}
-  color: {r: 0.41960785, g: 0.3529412, b: 0.5568628, a: 1}
+  power: 8

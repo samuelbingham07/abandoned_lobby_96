@@ -13,11 +13,4 @@ MonoBehaviour:
   m_Name: Cinder
   m_EditorClassIdentifier: Assembly-CSharp::UnitData
   unitName: Cinder
-  cost: 1
-  hp: 550
-  damage: 45
-  attackSpeed: 0.65
-  traits:
-  - {fileID: 11400000, guid: d852144cb97157a40b5a76b01155e10c, type: 2}
-  - {fileID: 11400000, guid: b2fdf13571437024297ead416fa3be7e, type: 2}
-  color: {r: 0.7607843, g: 0.4392157, b: 0.23921569, a: 1}
+  power: 12
