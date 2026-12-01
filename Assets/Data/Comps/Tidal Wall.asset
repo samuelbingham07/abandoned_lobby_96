@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3d6def197f9b963408fec8a5d5aaad5f, type: 3}
   m_Name: Tidal Wall
   m_EditorClassIdentifier: Assembly-CSharp::CompData
-  compName: Tidal Wall
+  compName: Enforcer Sentinel
   color: {r: 0.30980393, g: 0.5254902, b: 0.6509804, a: 1}
   units:
   - {fileID: 11400000, guid: 8c70b5b144fa71a43b9ba32f63707781, type: 2}

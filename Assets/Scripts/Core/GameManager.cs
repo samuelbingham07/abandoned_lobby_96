@@ -9,7 +9,7 @@ public class GameManager : MonoBehaviour
     public List<CompData> comps = new();
 
     public int gamesPerBatch = 25;
-    public int statsWindow = 25;
+    public int statsWindow = 50;
     public float randomPickChance = 0.1f;
     public float learningRate = 0.05f;
     public float[] winRewards = { -1f, -0.33f, 0.33f, 1f };

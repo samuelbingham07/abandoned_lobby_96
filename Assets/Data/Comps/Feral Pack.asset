@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3d6def197f9b963408fec8a5d5aaad5f, type: 3}
   m_Name: Feral Pack
   m_EditorClassIdentifier: Assembly-CSharp::CompData
-  compName: Feral Pack
+  compName: Experiment Bruiser
   color: {r: 0.43529412, g: 0.6039216, b: 0.32156864, a: 1}
   units:
   - {fileID: 11400000, guid: 2d7762ed4abf62b419c16871f0d5df26, type: 2}

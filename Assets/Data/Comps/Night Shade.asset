@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3d6def197f9b963408fec8a5d5aaad5f, type: 3}
   m_Name: Night Shade
   m_EditorClassIdentifier: Assembly-CSharp::CompData
-  compName: Night Shade
+  compName: Family Sniper
   color: {r: 0.70980394, g: 0.40392157, b: 0.47843137, a: 1}
   units:
   - {fileID: 11400000, guid: 500b4b65df6db3947ad98680ef0e6216, type: 2}

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3d6def197f9b963408fec8a5d5aaad5f, type: 3}
   m_Name: Ember Duel
   m_EditorClassIdentifier: Assembly-CSharp::CompData
-  compName: Ember Duel
+  compName: Conqueror Quickstriker
   color: {r: 0.7607843, g: 0.4392157, b: 0.23921569, a: 1}
   units:
   - {fileID: 11400000, guid: 8bae097a41c4536419095a568676dbb0, type: 2}

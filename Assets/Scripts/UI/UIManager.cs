@@ -163,7 +163,7 @@ public class UIManager : MonoBehaviour
                 {
                     continue;
                 }
-                if (best == -1 || manager.AverageWins(c) > manager.AverageWins(best))
+                if (best == -1 || manager.PickRate(c) > manager.PickRate(best))
                 {
                     best = c;
                 }
@@ -177,7 +177,7 @@ public class UIManager : MonoBehaviour
             }
             else
             {
-                text += Tier(manager.AverageWins(best)) + "  " + ColorName(manager.comps[best])
+                text += Tier(pickRate) + "  " + ColorName(manager.comps[best])
                     + "   picked " + (pickRate * 100f).ToString("0") + "%"
                     + "   avg wins " + manager.AverageWins(best).ToString("0.00") + "\n";
             }
@@ -227,17 +227,17 @@ public class UIManager : MonoBehaviour
         patchPercentText.text = sign + patchPercent + "%";
     }
 
-    string Tier(float averageWins)
+    string Tier(float pickRate)
     {
-        if (averageWins >= 1.8f)
+        if (pickRate >= 0.4f)
         {
             return "S";
         }
-        if (averageWins >= 1.6f)
+        if (pickRate >= 0.2f)
         {
             return "A";
         }
-        if (averageWins >= 1.4f)
+        if (pickRate >= 0.05f)
         {
             return "B";
         }
