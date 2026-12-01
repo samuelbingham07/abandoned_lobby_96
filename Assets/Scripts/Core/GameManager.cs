@@ -19,10 +19,6 @@ public class GameManager : MonoBehaviour
     public List<GameResult> gameLog = new();
     public List<string> patchNotes = new();
 
-    public bool printConsoleTest = true;
-    public int testPatchUnit = 18;
-    public float testPatchPercent = -40f;
-
     private void Awake()
     {
         if (instance != null && instance != this)
@@ -44,11 +40,6 @@ public class GameManager : MonoBehaviour
         for (int i = 0; i < comps.Count; i++)
         {
             compScores.Add(0f);
-        }
-
-        if (printConsoleTest)
-        {
-            PrintConsoleTest();
         }
     }
 
@@ -209,26 +200,5 @@ public class GameManager : MonoBehaviour
             return 0f;
         }
         return (float)wins / picks;
-    }
-
-    void PrintConsoleTest()
-    {
-        string report = "";
-        for (int batch = 1; batch <= 7; batch++)
-        {
-            if (batch == 4)
-            {
-                PatchUnit(testPatchUnit, testPatchPercent, "console test");
-                report += ">>> " + patchNotes[patchNotes.Count - 1] + "\n";
-            }
-
-            PlayBatch();
-            report += "After game " + gameLog.Count + ":\n";
-            for (int c = 0; c < comps.Count; c++)
-            {
-                report += "  " + comps[c].compName + "  picked " + (PickRate(c) * 100f).ToString("0") + "%  avg wins " + AverageWins(c).ToString("0.00") + "\n";
-            }
-        }
-        Debug.Log(report);
     }
 }
