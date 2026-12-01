@@ -8,30 +8,37 @@ public enum PatchStat
 
 public class Patch
 {
-    public int PatchNumber;
-    public int GameNumber;
-    public string TargetName;
-    public PatchStat Stat;
-    public int BreakpointIndex;
-    public float Percent;
-    public float OldValue;
-    public float NewValue;
-    public string Note;
+    public int patchNumber;
+    public int gameNumber;
+    public string targetName;
+    public PatchStat stat;
+    public int breakpointIndex;
+    public float percent;
+    public float oldValue;
+    public float newValue;
+    public string note;
 
-    public string StatLabel
+    public string StatLabel()
     {
-        get
+        if (stat == PatchStat.TraitBonus)
         {
-            if (Stat == PatchStat.TraitBonus) return "bonus (breakpoint " + (BreakpointIndex + 1) + ")";
-            if (Stat == PatchStat.AttackSpeed) return "attack speed";
-            return Stat.ToString().ToLower();
+            return "bonus (breakpoint " + (breakpointIndex + 1) + ")";
         }
+        if (stat == PatchStat.AttackSpeed)
+        {
+            return "attack speed";
+        }
+        return stat.ToString().ToLower();
     }
 
     public string Summary()
     {
-        string sign = Percent >= 0 ? "+" : "";
-        return "Patch " + PatchNumber + " (after game " + GameNumber + "): " + TargetName + " " + StatLabel + " "
-            + OldValue.ToString("0.###") + " -> " + NewValue.ToString("0.###") + " (" + sign + Percent.ToString("0.#") + "%)";
+        string sign = "";
+        if (percent >= 0)
+        {
+            sign = "+";
+        }
+        return "Patch " + patchNumber + " (after game " + gameNumber + "): " + targetName + " " + StatLabel() + " "
+            + oldValue.ToString("0.###") + " -> " + newValue.ToString("0.###") + " (" + sign + percent.ToString("0.#") + "%)";
     }
 }

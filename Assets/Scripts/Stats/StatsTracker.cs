@@ -2,73 +2,91 @@ using System.Collections.Generic;
 
 public class CompStats
 {
-    public int CompIndex;
-    public string Name;
-    public int Picks;
-    public float PickRate;
-    public float AveragePlacement;
-    public float TopOneRate;
-    public string Tier;
+    public int compIndex;
+    public string compName;
+    public int picks;
+    public float pickRate;
+    public float averagePlacement;
+    public float topOneRate;
+    public string tier;
 }
 
 public static class StatsTracker
 {
-    public static List<CompStats> Compute(GameLog log, RuntimeDatabase db, int window)
+    public static List<CompStats> Compute(GameLog log, RuntimeDatabase database, int window)
     {
-        var stats = new List<CompStats>();
-        for (int i = 0; i < db.Comps.Count; i++)
+        int compCount = database.comps.Count;
+        List<CompStats> stats = new();
+        for (int i = 0; i < compCount; i++)
         {
-            stats.Add(new CompStats { CompIndex = i, Name = db.Comps[i].Name });
+            CompStats entry = new();
+            entry.compIndex = i;
+            entry.compName = database.comps[i].compName;
+            stats.Add(entry);
         }
 
-        List<GameResult> games = log.Recent(window);
-        var placementTotals = new float[db.Comps.Count];
-        var firsts = new int[db.Comps.Count];
+        float[] placementTotals = new float[compCount];
+        int[] firsts = new int[compCount];
         int totalPicks = 0;
 
-        foreach (GameResult game in games)
+        foreach (GameResult game in log.Recent(window))
         {
-            for (int bot = 0; bot < game.Comps.Length; bot++)
+            for (int bot = 0; bot < game.comps.Length; bot++)
             {
-                int comp = game.Comps[bot];
-                stats[comp].Picks++;
-                placementTotals[comp] += game.Placements[bot] + 1;
-                if (game.Placements[bot] == 0) firsts[comp]++;
+                int comp = game.comps[bot];
+                stats[comp].picks++;
+                placementTotals[comp] += game.placements[bot] + 1;
+                if (game.placements[bot] == 0)
+                {
+                    firsts[comp]++;
+                }
                 totalPicks++;
             }
         }
 
         foreach (CompStats entry in stats)
         {
-            if (entry.Picks == 0)
+            if (entry.picks == 0)
             {
-                entry.Tier = "-";
+                entry.tier = "-";
                 continue;
             }
-            entry.PickRate = (float)entry.Picks / totalPicks;
-            entry.AveragePlacement = placementTotals[entry.CompIndex] / entry.Picks;
-            entry.TopOneRate = (float)firsts[entry.CompIndex] / entry.Picks;
-            entry.Tier = TierFor(entry.AveragePlacement);
+            entry.pickRate = (float)entry.picks / totalPicks;
+            entry.averagePlacement = placementTotals[entry.compIndex] / entry.picks;
+            entry.topOneRate = (float)firsts[entry.compIndex] / entry.picks;
+            entry.tier = TierFor(entry.averagePlacement);
         }
         return stats;
     }
 
-    public static List<CompStats> TierList(GameLog log, RuntimeDatabase db, int window)
+    public static List<CompStats> TierList(GameLog log, RuntimeDatabase database, int window)
     {
-        List<CompStats> stats = Compute(log, db, window);
+        List<CompStats> stats = Compute(log, database, window);
         stats.Sort((a, b) =>
         {
-            if (a.Picks == 0 || b.Picks == 0) return b.Picks.CompareTo(a.Picks);
-            return a.AveragePlacement.CompareTo(b.AveragePlacement);
+            if (a.picks == 0 || b.picks == 0)
+            {
+                return b.picks.CompareTo(a.picks);
+            }
+            return a.averagePlacement.CompareTo(b.averagePlacement);
         });
         return stats;
     }
 
     public static string TierFor(float averagePlacement)
     {
-        if (averagePlacement <= 2.1f) return "S";
-        if (averagePlacement <= 2.4f) return "A";
-        if (averagePlacement <= 2.7f) return "B";
+        if (averagePlacement <= 2.1f)
+        {
+            return "S";
+        }
+        if (averagePlacement <= 2.4f)
+        {
+            return "A";
+        }
+        if (averagePlacement <= 2.7f)
+        {
+            return "B";
+        }
         return "C";
     }
 }

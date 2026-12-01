@@ -1,11 +1,14 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-[CreateAssetMenu(menuName = "Lobby/Trait")]
+[CreateAssetMenu(fileName = "TraitData", menuName = "Scriptable Objects/TraitData")]
 public class TraitData : ScriptableObject
 {
     public string traitName;
+
     public Color color = Color.white;
-    public List<int> breakpoints = new List<int> { 2, 4 };
-    public List<float> bonuses = new List<float> { 0.15f, 0.35f };
+
+    public List<int> breakpoints = new() { 2, 4 };
+
+    public List<float> bonuses = new() { 0.15f, 0.35f };
 }

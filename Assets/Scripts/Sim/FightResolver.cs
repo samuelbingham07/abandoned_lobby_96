@@ -1,11 +1,9 @@
-using System;
-
 public static class FightResolver
 {
-    public static float WinChance(float powerA, float powerB, SimConfig config)
+    public static float WinChance(float powerA, float powerB)
     {
-        double a = Math.Pow(powerA, config.fightSharpness);
-        double b = Math.Pow(powerB, config.fightSharpness);
-        return (float)(a / (a + b));
+        float a = powerA * powerA;
+        float b = powerB * powerB;
+        return a / (a + b);
     }
 }

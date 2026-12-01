@@ -1,18 +1,18 @@
-using System;
 using System.Collections.Generic;
+using UnityEngine;
 
 public class GameLog
 {
-    public readonly List<GameResult> Games = new List<GameResult>();
+    public List<GameResult> games = new();
 
     public void Add(GameResult game)
     {
-        Games.Add(game);
+        games.Add(game);
     }
 
     public List<GameResult> Recent(int count)
     {
-        int start = Math.Max(0, Games.Count - count);
-        return Games.GetRange(start, Games.Count - start);
+        int start = Mathf.Max(0, games.Count - count);
+        return games.GetRange(start, games.Count - start);
     }
 }

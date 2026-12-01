@@ -2,65 +2,80 @@ using System.Collections.Generic;
 
 public class RuntimeDatabase
 {
-    public readonly List<Trait> Traits = new List<Trait>();
-    public readonly List<Unit> Units = new List<Unit>();
-    public readonly List<Comp> Comps = new List<Comp>();
+    public List<Trait> traits = new();
+    public List<Unit> units = new();
+    public List<Comp> comps = new();
 
     public RuntimeDatabase(DataSet data)
     {
-        var traitCopies = new Dictionary<TraitData, Trait>();
+        Dictionary<TraitData, Trait> traitCopies = new();
         foreach (TraitData source in data.traits)
         {
-            var copy = new Trait
-            {
-                Name = source.traitName,
-                Color = source.color,
-                Breakpoints = new List<int>(source.breakpoints),
-                Bonuses = new List<float>(source.bonuses)
-            };
+            Trait copy = new();
+            copy.traitName = source.traitName;
+            copy.color = source.color;
+            copy.breakpoints = new List<int>(source.breakpoints);
+            copy.bonuses = new List<float>(source.bonuses);
+
             traitCopies[source] = copy;
-            Traits.Add(copy);
+            traits.Add(copy);
         }
 
-        var unitCopies = new Dictionary<UnitData, Unit>();
+        Dictionary<UnitData, Unit> unitCopies = new();
         foreach (UnitData source in data.units)
         {
-            var copy = new Unit
-            {
-                Name = source.unitName,
-                Cost = source.cost,
-                Hp = source.hp,
-                Damage = source.damage,
-                AttackSpeed = source.attackSpeed,
-                Traits = new List<Trait>(),
-                Color = source.color
-            };
+            Unit copy = new();
+            copy.unitName = source.unitName;
+            copy.cost = source.cost;
+            copy.hp = source.hp;
+            copy.damage = source.damage;
+            copy.attackSpeed = source.attackSpeed;
+            copy.color = source.color;
             foreach (TraitData trait in source.traits)
             {
-                copy.Traits.Add(traitCopies[trait]);
+                copy.traits.Add(traitCopies[trait]);
             }
+
             unitCopies[source] = copy;
-            Units.Add(copy);
+            units.Add(copy);
         }
 
         foreach (CompData source in data.comps)
         {
-            var copy = new Comp { Name = source.compName, Units = new List<CompUnit>() };
+            Comp copy = new();
+            copy.compName = source.compName;
             foreach (CompSlot slot in source.slots)
             {
-                copy.Units.Add(new CompUnit { Unit = unitCopies[slot.unit], Hex = slot.hex });
+                CompUnit compUnit = new();
+                compUnit.unit = unitCopies[slot.unit];
+                compUnit.hex = slot.hex;
+                copy.units.Add(compUnit);
             }
-            Comps.Add(copy);
+            comps.Add(copy);
         }
     }
 
-    public Unit FindUnit(string name)
+    public Unit FindUnit(string unitName)
     {
-        return Units.Find(unit => unit.Name == name);
+        foreach (Unit unit in units)
+        {
+            if (unit.unitName == unitName)
+            {
+                return unit;
+            }
+        }
+        return null;
     }
 
-    public Trait FindTrait(string name)
+    public Trait FindTrait(string traitName)
     {
-        return Traits.Find(trait => trait.Name == name);
+        foreach (Trait trait in traits)
+        {
+            if (trait.traitName == traitName)
+            {
+                return trait;
+            }
+        }
+        return null;
     }
 }

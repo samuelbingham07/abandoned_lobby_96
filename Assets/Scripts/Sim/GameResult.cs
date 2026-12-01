@@ -2,19 +2,19 @@ using System.Collections.Generic;
 
 public class FightResult
 {
-    public int BotA;
-    public int BotB;
-    public int Winner;
-    public float ChanceA;
+    public int botA;
+    public int botB;
+    public int winner;
+    public float chanceA;
 }
 
 public class GameResult
 {
-    public int GameNumber;
-    public int PatchNumber;
-    public int[] Comps;
-    public float[] Powers;
-    public int[] Wins;
-    public int[] Placements;
-    public List<FightResult> Fights = new List<FightResult>();
+    public int gameNumber;
+    public int patchNumber;
+    public int[] comps;
+    public float[] powers;
+    public int[] wins;
+    public int[] placements;
+    public List<FightResult> fights = new();
 }

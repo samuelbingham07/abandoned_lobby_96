@@ -1,62 +1,75 @@
-using System;
 using System.Collections.Generic;
+using UnityEngine;
 
 public static class GameRunner
 {
-    public static GameResult PlayGame(List<Bot> bots, RuntimeDatabase db, SimConfig config, Random rng, int gameNumber, int patchNumber)
+    public static GameResult PlayGame(int botCount, StatsSite statsSite, RuntimeDatabase database, SimConfig config, int gameNumber, int patchNumber)
     {
-        int count = bots.Count;
-        var result = new GameResult
-        {
-            GameNumber = gameNumber,
-            PatchNumber = patchNumber,
-            Comps = new int[count],
-            Powers = new float[count],
-            Wins = new int[count]
-        };
+        GameResult result = new();
+        result.gameNumber = gameNumber;
+        result.patchNumber = patchNumber;
+        result.comps = new int[botCount];
+        result.powers = new float[botCount];
+        result.wins = new int[botCount];
 
-        for (int i = 0; i < count; i++)
+        for (int i = 0; i < botCount; i++)
         {
-            result.Comps[i] = bots[i].Brain.PickComp(rng);
-            result.Powers[i] = PowerModel.Power(db.Comps[result.Comps[i]], config);
+            result.comps[i] = statsSite.PickComp();
+            result.powers[i] = PowerModel.Power(database.comps[result.comps[i]], config);
         }
 
-        for (int a = 0; a < count; a++)
+        for (int a = 0; a < botCount; a++)
         {
-            for (int b = a + 1; b < count; b++)
+            for (int b = a + 1; b < botCount; b++)
             {
-                float chanceA = FightResolver.WinChance(result.Powers[a], result.Powers[b], config);
-                int winner = rng.NextDouble() < chanceA ? a : b;
-                result.Wins[winner]++;
-                result.Fights.Add(new FightResult { BotA = a, BotB = b, Winner = winner, ChanceA = chanceA });
+                FightResult fight = new();
+                fight.botA = a;
+                fight.botB = b;
+                fight.chanceA = FightResolver.WinChance(result.powers[a], result.powers[b]);
+
+                if (Random.value < fight.chanceA)
+                {
+                    fight.winner = a;
+                }
+                else
+                {
+                    fight.winner = b;
+                }
+
+                result.wins[fight.winner]++;
+                result.fights.Add(fight);
             }
         }
 
-        result.Placements = RankBots(result, rng);
-        TeachBots(bots, result, config);
+        result.placements = RankBots(result);
+
+        for (int i = 0; i < botCount; i++)
+        {
+            statsSite.Learn(result.comps[i], result.placements[i]);
+        }
         return result;
     }
 
-    static int[] RankBots(GameResult result, Random rng)
+    static int[] RankBots(GameResult result)
     {
-        int count = result.Wins.Length;
+        int count = result.wins.Length;
         int[] winsAgainstTied = new int[count];
-        double[] coinFlip = new double[count];
+        float[] coinFlip = new float[count];
 
         for (int i = 0; i < count; i++)
         {
-            coinFlip[i] = rng.NextDouble();
+            coinFlip[i] = Random.value;
         }
 
-        foreach (FightResult fight in result.Fights)
+        foreach (FightResult fight in result.fights)
         {
-            if (result.Wins[fight.BotA] == result.Wins[fight.BotB])
+            if (result.wins[fight.botA] == result.wins[fight.botB])
             {
-                winsAgainstTied[fight.Winner]++;
+                winsAgainstTied[fight.winner]++;
             }
         }
 
-        var order = new List<int>();
+        List<int> order = new();
         for (int i = 0; i < count; i++)
         {
             order.Add(i);
@@ -64,10 +77,14 @@ public static class GameRunner
 
         order.Sort((x, y) =>
         {
-            int byWins = result.Wins[y].CompareTo(result.Wins[x]);
-            if (byWins != 0) return byWins;
-            int byHeadToHead = winsAgainstTied[y].CompareTo(winsAgainstTied[x]);
-            if (byHeadToHead != 0) return byHeadToHead;
+            if (result.wins[x] != result.wins[y])
+            {
+                return result.wins[y].CompareTo(result.wins[x]);
+            }
+            if (winsAgainstTied[x] != winsAgainstTied[y])
+            {
+                return winsAgainstTied[y].CompareTo(winsAgainstTied[x]);
+            }
             return coinFlip[y].CompareTo(coinFlip[x]);
         });
 
@@ -77,17 +94,5 @@ public static class GameRunner
             placements[order[rank]] = rank;
         }
         return placements;
-    }
-
-    static void TeachBots(List<Bot> bots, GameResult result, SimConfig config)
-    {
-        for (int learner = 0; learner < bots.Count; learner++)
-        {
-            for (int player = 0; player < bots.Count; player++)
-            {
-                float rate = learner == player ? config.ownLearningRate : config.lobbyLearningRate;
-                bots[learner].Brain.Learn(result.Comps[player], result.Placements[player], rate);
-            }
-        }
     }
 }

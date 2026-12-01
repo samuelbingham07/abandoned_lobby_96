@@ -3,19 +3,19 @@ using UnityEngine;
 
 public class Trait
 {
-    public string Name;
-    public Color Color;
-    public List<int> Breakpoints;
-    public List<float> Bonuses;
+    public string traitName;
+    public Color color;
+    public List<int> breakpoints = new();
+    public List<float> bonuses = new();
 
     public float BonusFor(int unitCount)
     {
         float bonus = 0f;
-        for (int i = 0; i < Breakpoints.Count; i++)
+        for (int i = 0; i < breakpoints.Count; i++)
         {
-            if (unitCount >= Breakpoints[i])
+            if (unitCount >= breakpoints[i])
             {
-                bonus = Bonuses[i];
+                bonus = bonuses[i];
             }
         }
         return bonus;
@@ -24,23 +24,23 @@ public class Trait
 
 public class Unit
 {
-    public string Name;
-    public int Cost;
-    public float Hp;
-    public float Damage;
-    public float AttackSpeed;
-    public List<Trait> Traits;
-    public Color Color;
+    public string unitName;
+    public int cost;
+    public float hp;
+    public float damage;
+    public float attackSpeed;
+    public List<Trait> traits = new();
+    public Color color;
 }
 
 public class CompUnit
 {
-    public Unit Unit;
-    public Vector2Int Hex;
+    public Unit unit;
+    public Vector2Int hex;
 }
 
 public class Comp
 {
-    public string Name;
-    public List<CompUnit> Units;
+    public string compName;
+    public List<CompUnit> units = new();
 }

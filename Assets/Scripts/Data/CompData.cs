@@ -8,9 +8,10 @@ public class CompSlot
     public Vector2Int hex;
 }
 
-[CreateAssetMenu(menuName = "Lobby/Comp")]
+[CreateAssetMenu(fileName = "CompData", menuName = "Scriptable Objects/CompData")]
 public class CompData : ScriptableObject
 {
     public string compName;
-    public List<CompSlot> slots = new List<CompSlot>();
+
+    public List<CompSlot> slots = new();
 }

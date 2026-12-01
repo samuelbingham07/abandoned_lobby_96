@@ -1,34 +1,43 @@
-using System;
 using System.Collections.Generic;
+using UnityEngine;
 
 public class BatchRunner
 {
-    public readonly SimConfig Config;
-    public readonly RuntimeDatabase Database;
-    public readonly List<Bot> Bots = new List<Bot>();
-    public readonly GameLog Log = new GameLog();
-    public readonly PatchHistory History = new PatchHistory();
-    readonly Random rng;
+    public SimConfig config;
+    public RuntimeDatabase database;
+    public List<Bot> bots = new();
+    public StatsSite statsSite;
+    public GameLog log = new();
+    public PatchHistory history = new();
 
-    public int GamesPlayed => Log.Games.Count;
-    public int PatchNumber => History.Patches.Count;
-
-    public BatchRunner(DataSet data, SimConfig config)
+    public BatchRunner(DataSet data, SimConfig simConfig)
     {
-        Config = config;
-        Database = new RuntimeDatabase(data);
-        rng = new Random(config.seed);
+        config = simConfig;
+        database = new RuntimeDatabase(data);
+        statsSite = new StatsSite(database.comps.Count, config);
+        Random.InitState(config.seed);
+
         for (int i = 0; i < config.botCount; i++)
         {
-            string name = "Bot " + (char)('A' + i);
-            Bots.Add(new Bot(name, Database.Comps.Count, config));
+            string botName = "Bot " + (char)('A' + i);
+            bots.Add(new Bot(botName));
         }
+    }
+
+    public int GamesPlayed()
+    {
+        return log.games.Count;
+    }
+
+    public int PatchNumber()
+    {
+        return history.patches.Count;
     }
 
     public GameResult PlayGame()
     {
-        GameResult result = GameRunner.PlayGame(Bots, Database, Config, rng, GamesPlayed + 1, PatchNumber);
-        Log.Add(result);
+        GameResult result = GameRunner.PlayGame(bots.Count, statsSite, database, config, GamesPlayed() + 1, PatchNumber());
+        log.Add(result);
         return result;
     }
 
@@ -42,22 +51,22 @@ public class BatchRunner
 
     public Patch PatchUnit(string unitName, PatchStat stat, float percent, string note)
     {
-        Patch patch = PatchSystem.PatchUnit(Database, unitName, stat, percent);
+        Patch patch = PatchSystem.PatchUnit(database, unitName, stat, percent);
         return Record(patch, note);
     }
 
     public Patch PatchTrait(string traitName, int breakpointIndex, float percent, string note)
     {
-        Patch patch = PatchSystem.PatchTrait(Database, traitName, breakpointIndex, percent);
+        Patch patch = PatchSystem.PatchTrait(database, traitName, breakpointIndex, percent);
         return Record(patch, note);
     }
 
     Patch Record(Patch patch, string note)
     {
-        patch.PatchNumber = PatchNumber + 1;
-        patch.GameNumber = GamesPlayed;
-        patch.Note = note;
-        History.Add(patch);
+        patch.patchNumber = PatchNumber() + 1;
+        patch.gameNumber = GamesPlayed();
+        patch.note = note;
+        history.Add(patch);
         return patch;
     }
 }

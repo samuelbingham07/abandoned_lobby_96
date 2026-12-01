@@ -2,10 +2,10 @@ using System.Collections.Generic;
 
 public class PatchHistory
 {
-    public readonly List<Patch> Patches = new List<Patch>();
+    public List<Patch> patches = new();
 
     public void Add(Patch patch)
     {
-        Patches.Add(patch);
+        patches.Add(patch);
     }
 }

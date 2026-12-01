@@ -1,11 +1,9 @@
 public class Bot
 {
-    public readonly string Name;
-    public readonly BotBrain Brain;
+    public string botName;
 
-    public Bot(string name, int compCount, SimConfig config)
+    public Bot(string newName)
     {
-        Name = name;
-        Brain = new BotBrain(compCount, config);
+        botName = newName;
     }
 }

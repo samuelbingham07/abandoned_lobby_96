@@ -1,10 +1,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-[CreateAssetMenu(menuName = "Lobby/Data Set")]
+[CreateAssetMenu(fileName = "DataSet", menuName = "Scriptable Objects/DataSet")]
 public class DataSet : ScriptableObject
 {
-    public List<TraitData> traits = new List<TraitData>();
-    public List<UnitData> units = new List<UnitData>();
-    public List<CompData> comps = new List<CompData>();
+    public List<TraitData> traits = new();
+    public List<UnitData> units = new();
+    public List<CompData> comps = new();
 }

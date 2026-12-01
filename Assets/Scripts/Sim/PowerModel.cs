@@ -4,18 +4,24 @@ public static class PowerModel
 {
     public static float UnitPower(Unit unit, SimConfig config)
     {
-        return unit.Hp * config.hpWeight + unit.Damage * unit.AttackSpeed;
+        return unit.hp * config.hpWeight + unit.damage * unit.attackSpeed;
     }
 
     public static Dictionary<Trait, int> CountTraits(Comp comp)
     {
-        var counts = new Dictionary<Trait, int>();
-        foreach (CompUnit slot in comp.Units)
+        Dictionary<Trait, int> counts = new();
+        foreach (CompUnit compUnit in comp.units)
         {
-            foreach (Trait trait in slot.Unit.Traits)
+            foreach (Trait trait in compUnit.unit.traits)
             {
-                counts.TryGetValue(trait, out int current);
-                counts[trait] = current + 1;
+                if (counts.ContainsKey(trait))
+                {
+                    counts[trait]++;
+                }
+                else
+                {
+                    counts[trait] = 1;
+                }
             }
         }
         return counts;
@@ -24,9 +30,10 @@ public static class PowerModel
     public static float TraitMultiplier(Comp comp)
     {
         float multiplier = 1f;
-        foreach (KeyValuePair<Trait, int> entry in CountTraits(comp))
+        Dictionary<Trait, int> counts = CountTraits(comp);
+        foreach (Trait trait in counts.Keys)
         {
-            multiplier *= 1f + entry.Key.BonusFor(entry.Value);
+            multiplier *= 1f + trait.BonusFor(counts[trait]);
         }
         return multiplier;
     }
@@ -34,9 +41,9 @@ public static class PowerModel
     public static float Power(Comp comp, SimConfig config)
     {
         float total = 0f;
-        foreach (CompUnit slot in comp.Units)
+        foreach (CompUnit compUnit in comp.units)
         {
-            total += UnitPower(slot.Unit, config);
+            total += UnitPower(compUnit.unit, config);
         }
         return total * TraitMultiplier(comp);
     }

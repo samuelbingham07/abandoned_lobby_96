@@ -7,11 +7,8 @@ public class SimConfig
     public int statsWindow = 30;
 
     public float hpWeight = 0.1f;
-    public float fightSharpness = 2f;
 
-    public float epsilon = 0.1f;
-    public float pickTemperature = 0.06f;
-    public float ownLearningRate = 0.1f;
-    public float lobbyLearningRate = 0.06f;
+    public float randomPickChance = 0.1f;
+    public float learningRate = 0.05f;
     public float[] placementRewards = { 1f, 0.33f, -0.33f, -1f };
 }
