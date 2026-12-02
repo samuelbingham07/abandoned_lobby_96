@@ -16,6 +16,7 @@ public class UIManager : MonoBehaviour
     public TextMeshProUGUI patchInfoText;
 
     public float gamesPerSecond = 0f;
+    public int patchNotesShown = 8;
 
     float gameTimer;
     int patchUnit;
@@ -125,7 +126,7 @@ public class UIManager : MonoBehaviour
 
     void ShowGameCounter()
     {
-        gameCounterText.text = "GAME " + GameManager.instance.gameLog.Count + "   PATCH " + GameManager.instance.patchNotes.Count;
+        gameCounterText.text = "MATCH " + GameManager.instance.gameLog.Count + "   PATCH " + GameManager.instance.patchNotes.Count + "   QUEUE: BOTS ONLY";
     }
 
     void ShowLastGame()
@@ -133,7 +134,7 @@ public class UIManager : MonoBehaviour
         List<GameResult> log = GameManager.instance.gameLog;
         if (log.Count == 0)
         {
-            lastGameText.text = "No games played yet.";
+            lastGameText.text = "Waiting for players...\nBots filled the lobby.";
             return;
         }
 
@@ -151,7 +152,8 @@ public class UIManager : MonoBehaviour
     {
         GameManager manager = GameManager.instance;
         List<int> listed = new();
-        string text = "TIER LIST (last " + manager.statsWindow + " games)\n\n";
+        string text = "TIER LIST (last " + manager.statsWindow + " games)\n";
+        text += "tier   comp   picked   avg wins   key unit\n\n";
 
         for (int row = 0; row < manager.comps.Count; row++)
         {
@@ -177,9 +179,9 @@ public class UIManager : MonoBehaviour
             else
             {
                 text += Tier(pickRate) + "  " + ColorName(manager.comps[best])
-                    + "   picked " + (pickRate * 100f).ToString("0") + "%"
-                    + "   avg wins " + manager.AverageWins(best).ToString("0.00")
-                    + "   key unit " + StrongestUnit(manager.comps[best]).unitName + "\n";
+                    + "   " + (pickRate * 100f).ToString("0") + "%"
+                    + "   " + manager.AverageWins(best).ToString("0.00")
+                    + "   " + StrongestUnit(manager.comps[best]).unitName + "\n";
             }
         }
         tierListText.text = text;
@@ -188,16 +190,16 @@ public class UIManager : MonoBehaviour
     void ShowPatchNotes()
     {
         List<string> notes = GameManager.instance.patchNotes;
-        string text = "PATCH NOTES\n\n";
+        string text = "PATCH NOTES (dev build)\n\n";
         if (notes.Count == 0)
         {
-            text += "No patches yet.";
+            text += "No patches since the last update.";
         }
-        for (int i = notes.Count - 1; i >= 0; i--)
+        int oldest = Mathf.Max(0, notes.Count - patchNotesShown);
+        for (int i = notes.Count - 1; i >= oldest; i--)
         {
             text += notes[i] + "\n\n";
-        }
-        patchNotesText.text = text;
+        }        patchNotesText.text = text;
     }
 
     void ShowSpeed()
